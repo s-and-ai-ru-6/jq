@@ -1,35 +1,37 @@
 #!/usr/bin/env python3
-"""Validate the exercise file-role paths declared in .meta/config.json."""
+"""Validate every exercise file-role path declared in .meta/config.json."""
 import argparse
 import json
 from pathlib import Path
 
+REQUIRED = {"solution", "test", "example"}
+
 
 def validate(config_path: Path, exercise_root: Path) -> dict:
     root = exercise_root.resolve()
-    config_path = config_path.resolve()
     try:
-        data = json.loads(config_path.read_text(encoding="utf-8"))
+        data = json.loads(config_path.resolve().read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"cannot read config: {exc}") from exc
-
     files = data.get("files")
     if not isinstance(files, dict):
         raise ValueError("config has no files object")
+    missing = REQUIRED - files.keys()
+    if missing:
+        raise ValueError(f"files object is missing roles: {', '.join(sorted(missing))}")
 
     resolved = {}
-    for role in ("solution", "test", "example", "editor"):
-        names = files.get(role, [])
+    for role, names in files.items():
         if not isinstance(names, list):
             raise ValueError(f"files.{role} must be an array")
-        if role in ("solution", "test", "example") and not names:
+        if role in REQUIRED and not names:
             raise ValueError(f"files.{role} must declare at least one path")
         resolved[role] = []
         for name in names:
             if not isinstance(name, str) or not name:
                 raise ValueError(f"files.{role} contains an invalid path")
             candidate = (root / name).resolve()
-            if candidate != root and root not in candidate.parents:
+            if candidate == root or root not in candidate.parents:
                 raise ValueError(f"files.{role} path escapes exercise: {name}")
             if not candidate.is_file():
                 raise ValueError(f"files.{role} path does not exist: {name}")
