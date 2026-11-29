@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from typing import Optional
 from pathlib import Path
 
 
@@ -15,7 +16,7 @@ def digest(paths):
     return {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
 
 
-def run_validation(repo_root: Path, slug: str, reference: Path | None = None,
+def run_validation(repo_root: Path, slug: str, reference: Optional[Path] = None,
                    empty_selection: bool = False) -> dict:
     repo_root = repo_root.resolve()
     exercise = repo_root / "exercises/practice" / slug
