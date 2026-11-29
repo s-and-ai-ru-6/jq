@@ -9,9 +9,9 @@ The exercise declares its file roles in `exercises/practice/proverb/.meta/config
 | Learner solution | `exercises/practice/proverb/proverb.jq` | Unsolved starter edited by learners |
 | Reference example | `exercises/practice/proverb/.meta/example.jq` | Maintained implementation used for validation |
 | Bats tests | `exercises/practice/proverb/test-proverb.bats` | Generated test suite consumed by the runner |
-| Editor helpers | `exercises/practice/proverb/bats-extra.bash`, `bats-jq.bash` | Shared Bats assertions and jq helpers |
+| Invalidator helpers | `exercises/practice/proverb/bats-extra.bash`, `bats-jq.bash` | Shared Bats assertions and jq helpers |
 
-The test cases are maintained canonically in `exercises/practice/proverb/.meta/tests.toml`; the Bats file is generated from that metadata and the exercise template. Do not edit generated Bats cases by hand. The runner reads the declared test path from `config.json`, copies it with the helper files, and runs it against the declared solution path. In an isolated check, the reference example is copied over the learner stub only in a temporary directory.
+The test cases are maintained canonically in `exercises/practice/proverb/.meta/tests.toml`; the Bats file is generated from that metadata and `.meta/template.j2`. Do not edit generated Bats cases by hand. The runner reads every path from the `files` object in `config.json`. In an isolated check, the reference example is copied over the learner stub only in a temporary directory.
 
 ## Reproduce the focused check
 
