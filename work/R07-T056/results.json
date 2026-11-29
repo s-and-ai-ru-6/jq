@@ -1,0 +1,409 @@
+{
+  "exercise": "exercises/practice/bottle-song",
+  "enabled_test_count": 7,
+  "required_cases": [
+    "verse:single verse:first generic verse",
+    "verse:single verse:last generic verse",
+    "verse:single verse:verse with 2 bottles"
+  ],
+  "reference": {
+    "returncode": 0,
+    "executed_count": 7,
+    "passed_count": 7,
+    "skipped_count": 0,
+    "passed_cases": [
+      "verse:single verse:first generic verse",
+      "verse:single verse:last generic verse",
+      "verse:single verse:verse with 2 bottles",
+      "verse:single verse:verse with 1 bottle",
+      "lyrics:multiple verses:first two verses",
+      "lyrics:multiple verses:last three verses",
+      "lyrics:multiple verses:all verses"
+    ]
+  },
+  "alternative": {
+    "returncode": 0,
+    "executed_count": 7,
+    "passed_count": 7,
+    "skipped_count": 0,
+    "passed_cases": [
+      "verse:single verse:first generic verse",
+      "verse:single verse:last generic verse",
+      "verse:single verse:verse with 2 bottles",
+      "verse:single verse:verse with 1 bottle",
+      "lyrics:multiple verses:first two verses",
+      "lyrics:multiple verses:last three verses",
+      "lyrics:multiple verses:all verses"
+    ]
+  },
+  "self_tests": {
+    "zero_test_caught": "PASS",
+    "nonzero_exit_caught": "PASS",
+    "assertion_failure_caught": "PASS",
+    "wrong_output_caught": "PASS"
+  },
+  "cases": [
+    {
+      "name": "verse:single verse:first generic verse",
+      "input": {
+        "startBottles": 10,
+        "takeDown": 1
+      },
+      "expected": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall."
+      ],
+      "reference_actual": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall."
+      ],
+      "alternative_actual": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall."
+      ],
+      "match": true
+    },
+    {
+      "name": "verse:single verse:last generic verse",
+      "input": {
+        "startBottles": 3,
+        "takeDown": 1
+      },
+      "expected": [
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall."
+      ],
+      "reference_actual": [
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall."
+      ],
+      "alternative_actual": [
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall."
+      ],
+      "match": true
+    },
+    {
+      "name": "verse:single verse:verse with 2 bottles",
+      "input": {
+        "startBottles": 2,
+        "takeDown": 1
+      },
+      "expected": [
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall."
+      ],
+      "reference_actual": [
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall."
+      ],
+      "alternative_actual": [
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall."
+      ],
+      "match": true
+    },
+    {
+      "name": "verse:single verse:verse with 1 bottle",
+      "input": {
+        "startBottles": 1,
+        "takeDown": 1
+      },
+      "expected": [
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "reference_actual": [
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "alternative_actual": [
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "match": true
+    },
+    {
+      "name": "lyrics:multiple verses:first two verses",
+      "input": {
+        "startBottles": 10,
+        "takeDown": 2
+      },
+      "expected": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall.",
+        "",
+        "Nine green bottles hanging on the wall,",
+        "Nine green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be eight green bottles hanging on the wall."
+      ],
+      "reference_actual": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall.",
+        "",
+        "Nine green bottles hanging on the wall,",
+        "Nine green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be eight green bottles hanging on the wall."
+      ],
+      "alternative_actual": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall.",
+        "",
+        "Nine green bottles hanging on the wall,",
+        "Nine green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be eight green bottles hanging on the wall."
+      ],
+      "match": true
+    },
+    {
+      "name": "lyrics:multiple verses:last three verses",
+      "input": {
+        "startBottles": 3,
+        "takeDown": 3
+      },
+      "expected": [
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall.",
+        "",
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall.",
+        "",
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "reference_actual": [
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall.",
+        "",
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall.",
+        "",
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "alternative_actual": [
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall.",
+        "",
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall.",
+        "",
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "match": true
+    },
+    {
+      "name": "lyrics:multiple verses:all verses",
+      "input": {
+        "startBottles": 10,
+        "takeDown": 10
+      },
+      "expected": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall.",
+        "",
+        "Nine green bottles hanging on the wall,",
+        "Nine green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be eight green bottles hanging on the wall.",
+        "",
+        "Eight green bottles hanging on the wall,",
+        "Eight green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be seven green bottles hanging on the wall.",
+        "",
+        "Seven green bottles hanging on the wall,",
+        "Seven green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be six green bottles hanging on the wall.",
+        "",
+        "Six green bottles hanging on the wall,",
+        "Six green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be five green bottles hanging on the wall.",
+        "",
+        "Five green bottles hanging on the wall,",
+        "Five green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be four green bottles hanging on the wall.",
+        "",
+        "Four green bottles hanging on the wall,",
+        "Four green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be three green bottles hanging on the wall.",
+        "",
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall.",
+        "",
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall.",
+        "",
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "reference_actual": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall.",
+        "",
+        "Nine green bottles hanging on the wall,",
+        "Nine green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be eight green bottles hanging on the wall.",
+        "",
+        "Eight green bottles hanging on the wall,",
+        "Eight green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be seven green bottles hanging on the wall.",
+        "",
+        "Seven green bottles hanging on the wall,",
+        "Seven green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be six green bottles hanging on the wall.",
+        "",
+        "Six green bottles hanging on the wall,",
+        "Six green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be five green bottles hanging on the wall.",
+        "",
+        "Five green bottles hanging on the wall,",
+        "Five green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be four green bottles hanging on the wall.",
+        "",
+        "Four green bottles hanging on the wall,",
+        "Four green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be three green bottles hanging on the wall.",
+        "",
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall.",
+        "",
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall.",
+        "",
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "alternative_actual": [
+        "Ten green bottles hanging on the wall,",
+        "Ten green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be nine green bottles hanging on the wall.",
+        "",
+        "Nine green bottles hanging on the wall,",
+        "Nine green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be eight green bottles hanging on the wall.",
+        "",
+        "Eight green bottles hanging on the wall,",
+        "Eight green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be seven green bottles hanging on the wall.",
+        "",
+        "Seven green bottles hanging on the wall,",
+        "Seven green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be six green bottles hanging on the wall.",
+        "",
+        "Six green bottles hanging on the wall,",
+        "Six green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be five green bottles hanging on the wall.",
+        "",
+        "Five green bottles hanging on the wall,",
+        "Five green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be four green bottles hanging on the wall.",
+        "",
+        "Four green bottles hanging on the wall,",
+        "Four green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be three green bottles hanging on the wall.",
+        "",
+        "Three green bottles hanging on the wall,",
+        "Three green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be two green bottles hanging on the wall.",
+        "",
+        "Two green bottles hanging on the wall,",
+        "Two green bottles hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be one green bottle hanging on the wall.",
+        "",
+        "One green bottle hanging on the wall,",
+        "One green bottle hanging on the wall,",
+        "And if one green bottle should accidentally fall,",
+        "There'll be no green bottles hanging on the wall."
+      ],
+      "match": true
+    }
+  ]
+}
