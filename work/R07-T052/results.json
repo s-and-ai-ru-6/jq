@@ -1,0 +1,469 @@
+{
+  "task": "R07-T052",
+  "exercise": "spiral-matrix",
+  "resolved_config_paths": {
+    "solution": [
+      "spiral-matrix.jq"
+    ],
+    "test": [
+      "test-spiral-matrix.bats"
+    ],
+    "example": [
+      ".meta/example.jq"
+    ],
+    "invalidator": [
+      "bats-extra.bash",
+      "bats-jq.bash"
+    ]
+  },
+  "anchor_cases": [
+    "empty spiral",
+    "trivial spiral",
+    "spiral of size 2"
+  ],
+  "executed_cases": 6,
+  "learner_stub_unsolved": true,
+  "working_tree_unchanged": true,
+  "guards": {
+    "zero_test_run_rejected": "Zero-test run detected (1..0)",
+    "failing_test_rejected": "One or more Bats cases failed: [('not ok', '1', 'empty spiral')]"
+  },
+  "validation": {
+    "command": "bin/validate_one_exercise exercises/practice/spiral-matrix",
+    "returncode": 0,
+    "stdout": "Processing spiral-matrix\n1..6\nok 1 empty spiral\nok 2 trivial spiral\nok 3 spiral of size 2\nok 4 spiral of size 3\nok 5 spiral of size 4\nok 6 spiral of size 5\n"
+  },
+  "generation": {
+    "exercise": "spiral-matrix",
+    "command": "python3 bin/test-generator --no-pull exercises/practice/spiral-matrix",
+    "generator_python": "/opt/homebrew/bin/python3",
+    "specs_dir": "/Users/jainkavin44gmail.com/.cache/exercism/configlet/problem-specifications",
+    "runs": 2,
+    "timestamps": [
+      "# generated on 2026-11-30T16:49:07+00:00",
+      "# generated on 2026-11-30T16:49:08+00:00"
+    ],
+    "timestamp_normalization": "# generated on <timestamp>",
+    "normalized_two_copies_match": true,
+    "normalized_matches_checked_in": true,
+    "case_count": 6,
+    "anchor_cases": [
+      "empty spiral",
+      "trivial spiral",
+      "spiral of size 2"
+    ],
+    "cases": [
+      {
+        "uuid": "8f584201-b446-4bc9-b132-811c8edd9040",
+        "description": "empty spiral",
+        "input": {
+          "size": 0
+        },
+        "expected": []
+      },
+      {
+        "uuid": "e40ae5f3-e2c9-4639-8116-8a119d632ab2",
+        "description": "trivial spiral",
+        "input": {
+          "size": 1
+        },
+        "expected": [
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "uuid": "cf05e42d-eb78-4098-a36e-cdaf0991bc48",
+        "description": "spiral of size 2",
+        "input": {
+          "size": 2
+        },
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      {
+        "uuid": "1c475667-c896-4c23-82e2-e033929de939",
+        "description": "spiral of size 3",
+        "input": {
+          "size": 3
+        },
+        "expected": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            8,
+            9,
+            4
+          ],
+          [
+            7,
+            6,
+            5
+          ]
+        ]
+      },
+      {
+        "uuid": "05ccbc48-d891-44f5-9137-f4ce462a759d",
+        "description": "spiral of size 4",
+        "input": {
+          "size": 4
+        },
+        "expected": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            12,
+            13,
+            14,
+            5
+          ],
+          [
+            11,
+            16,
+            15,
+            6
+          ],
+          [
+            10,
+            9,
+            8,
+            7
+          ]
+        ]
+      },
+      {
+        "uuid": "f4d2165b-1738-4e0c-bed0-c459045ae50d",
+        "description": "spiral of size 5",
+        "input": {
+          "size": 5
+        },
+        "expected": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            16,
+            17,
+            18,
+            19,
+            6
+          ],
+          [
+            15,
+            24,
+            25,
+            20,
+            7
+          ],
+          [
+            14,
+            23,
+            22,
+            21,
+            8
+          ],
+          [
+            13,
+            12,
+            11,
+            10,
+            9
+          ]
+        ]
+      }
+    ]
+  },
+  "case_results": [
+    {
+      "uuid": "8f584201-b446-4bc9-b132-811c8edd9040",
+      "description": "empty spiral",
+      "anchor": true,
+      "input": {
+        "size": 0
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "uuid": "e40ae5f3-e2c9-4639-8116-8a119d632ab2",
+      "description": "trivial spiral",
+      "anchor": true,
+      "input": {
+        "size": 1
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "uuid": "cf05e42d-eb78-4098-a36e-cdaf0991bc48",
+      "description": "spiral of size 2",
+      "anchor": true,
+      "input": {
+        "size": 2
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "uuid": "1c475667-c896-4c23-82e2-e033929de939",
+      "description": "spiral of size 3",
+      "anchor": false,
+      "input": {
+        "size": 3
+      },
+      "expected": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          8,
+          9,
+          4
+        ],
+        [
+          7,
+          6,
+          5
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          8,
+          9,
+          4
+        ],
+        [
+          7,
+          6,
+          5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "uuid": "05ccbc48-d891-44f5-9137-f4ce462a759d",
+      "description": "spiral of size 4",
+      "anchor": false,
+      "input": {
+        "size": 4
+      },
+      "expected": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          12,
+          13,
+          14,
+          5
+        ],
+        [
+          11,
+          16,
+          15,
+          6
+        ],
+        [
+          10,
+          9,
+          8,
+          7
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          12,
+          13,
+          14,
+          5
+        ],
+        [
+          11,
+          16,
+          15,
+          6
+        ],
+        [
+          10,
+          9,
+          8,
+          7
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "uuid": "f4d2165b-1738-4e0c-bed0-c459045ae50d",
+      "description": "spiral of size 5",
+      "anchor": false,
+      "input": {
+        "size": 5
+      },
+      "expected": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          16,
+          17,
+          18,
+          19,
+          6
+        ],
+        [
+          15,
+          24,
+          25,
+          20,
+          7
+        ],
+        [
+          14,
+          23,
+          22,
+          21,
+          8
+        ],
+        [
+          13,
+          12,
+          11,
+          10,
+          9
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          16,
+          17,
+          18,
+          19,
+          6
+        ],
+        [
+          15,
+          24,
+          25,
+          20,
+          7
+        ],
+        [
+          14,
+          23,
+          22,
+          21,
+          8
+        ],
+        [
+          13,
+          12,
+          11,
+          10,
+          9
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "tool_versions": {
+    "python3_check": "Python 3.9.6",
+    "python3_generator": "Python 3.15.2",
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "git": "git version 2.56.1",
+    "jinja2": "3.1.6",
+    "gnu_grep": "ggrep (GNU grep) 3.12",
+    "configlet": "4.0.3"
+  },
+  "sha256_before": {
+    "exercises/practice/spiral-matrix/spiral-matrix.jq": "f8200a1bca5047e466c2d01aafa48aae819243453000300dfaad5d7d9d2f0b82",
+    "exercises/practice/spiral-matrix/test-spiral-matrix.bats": "ea865e568c86eb7d39b329a00dcc8b631f9156d523537e42f1d8b94dbd19685a",
+    "exercises/practice/spiral-matrix/.meta/example.jq": "6f8ad2ceb9c196da03a994bd29487f93b731b8f710503fe3cf960fec451fae6e",
+    "exercises/practice/spiral-matrix/.meta/tests.toml": "a337f0493549c13b2a27d96924e742a9f99371da4235a25f5644cbcdb645b708",
+    "exercises/practice/spiral-matrix/.meta/template.j2": "077d810d6356903c25be463b4fa24c1e08d872a3a069973e59d7a6a16ab9584c"
+  },
+  "sha256_after": {
+    "exercises/practice/spiral-matrix/spiral-matrix.jq": "f8200a1bca5047e466c2d01aafa48aae819243453000300dfaad5d7d9d2f0b82",
+    "exercises/practice/spiral-matrix/test-spiral-matrix.bats": "ea865e568c86eb7d39b329a00dcc8b631f9156d523537e42f1d8b94dbd19685a",
+    "exercises/practice/spiral-matrix/.meta/example.jq": "6f8ad2ceb9c196da03a994bd29487f93b731b8f710503fe3cf960fec451fae6e",
+    "exercises/practice/spiral-matrix/.meta/tests.toml": "a337f0493549c13b2a27d96924e742a9f99371da4235a25f5644cbcdb645b708",
+    "exercises/practice/spiral-matrix/.meta/template.j2": "077d810d6356903c25be463b4fa24c1e08d872a3a069973e59d7a6a16ab9584c"
+  }
+}
