@@ -1,0 +1,39 @@
+{
+  "task": "R07-T023",
+  "exercise": "exercises/practice/anagram",
+  "tool_versions": {
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "ggrep": "ggrep (GNU grep) 3.12",
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0"
+  },
+  "baseline_reference": {
+    "exit_code": 0,
+    "total_tests": 16,
+    "passed_tests": 16,
+    "named_cases_passed": true
+  },
+  "mutant_regression": {
+    "exit_code": 1,
+    "rejecting_case": "words are not anagrams of themselves",
+    "rejected": true,
+    "minimal_input": {
+      "subject": "a",
+      "candidates": [
+        "a"
+      ]
+    },
+    "expected_output": [],
+    "mutant_output": [
+      "a"
+    ]
+  },
+  "learner_stub_unsolved": true,
+  "self_tests": {
+    "zero_test_caught": true,
+    "nonzero_exit_caught": true,
+    "assertion_failure_caught": true
+  }
+}
