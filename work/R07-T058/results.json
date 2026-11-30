@@ -1,0 +1,77 @@
+{
+  "task": "R07-T058",
+  "exercise": "exercises/practice/beer-song",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "jq": "jq-1.8.2",
+    "grep": "ggrep (GNU grep) 3.12",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "python3": "Python 3.14.7"
+  },
+  "resolved_paths": {
+    "solution": "beer-song.jq",
+    "test": "test-beer-song.bats",
+    "example": ".meta/example.jq",
+    "invalidator": [
+      "bats-extra.bash",
+      "bats-jq.bash"
+    ]
+  },
+  "real_config_check": {
+    "command": "python3 tools/course_checks/r07-t058.py exercises/practice/beer-song",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "stdout": "OK: validated /Users/ankittiwari/.gemini/antigravity/scratch/jq/exercises/practice/beer-song/.meta/config.json\n  solution: beer-song.jq\n  test: test-beer-song.bats\n  example: .meta/example.jq\n  invalidator: bats-extra.bash\n  invalidator: bats-jq.bash"
+  },
+  "invalid_fixtures": [
+    {
+      "fixture": "missing_reference",
+      "expected_exit": "non-zero",
+      "expected_error_contains": "does not exist",
+      "actual_exit": 1,
+      "actual_output": "ERROR: files.example: declared file does not exist: '.meta/missing-example.jq'",
+      "passed": true
+    },
+    {
+      "fixture": "missing_test",
+      "expected_exit": "non-zero",
+      "expected_error_contains": "does not exist",
+      "actual_exit": 1,
+      "actual_output": "ERROR: files.test: declared file does not exist: 'missing-test.bats'",
+      "passed": true
+    },
+    {
+      "fixture": "outside_exercise",
+      "expected_exit": "non-zero",
+      "expected_error_contains": "parent traversal",
+      "actual_exit": 1,
+      "actual_output": "ERROR: files.example: parent traversal ('..') is not allowed: '../outside.jq'",
+      "passed": true
+    }
+  ],
+  "validate_one_exercise": {
+    "command": "bin/validate_one_exercise exercises/practice/beer-song (in isolated temp copy)",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "plan_count": 8,
+    "passed_count": 8,
+    "failed_count": 0,
+    "passed_cases": [
+      "verse:single verse:first generic verse",
+      "verse:single verse:last generic verse",
+      "verse:single verse:verse with 2 bottles",
+      "verse:single verse:verse with 1 bottle",
+      "verse:single verse:verse with 0 bottles",
+      "lyrics:multiple verses:first two verses",
+      "lyrics:multiple verses:last three verses",
+      "lyrics:multiple verses:all verses"
+    ],
+    "named_cases_verified": [
+      "verse:single verse:first generic verse",
+      "verse:single verse:last generic verse",
+      "verse:single verse:verse with 2 bottles"
+    ]
+  },
+  "learner_stub_unsolved": true
+}
