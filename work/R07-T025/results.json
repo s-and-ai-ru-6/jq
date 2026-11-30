@@ -1,0 +1,49 @@
+{
+  "task": "R07-T025",
+  "exercise": "exercises/practice/isogram",
+  "tool_versions": {
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "ggrep": "ggrep (GNU grep) 3.12",
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0"
+  },
+  "complexity_study": {
+    "theoretical_time": "O(N + M log M)",
+    "theoretical_space": "O(N)",
+    "benchmarks_5_reps": [
+      {
+        "name": "Small (empty string)",
+        "input_phrase": "",
+        "size_chars": 0,
+        "median_ms": 3.197,
+        "output": true
+      },
+      {
+        "name": "Medium (word)",
+        "input_phrase": "isogram",
+        "size_chars": 7,
+        "median_ms": 3.181,
+        "output": true
+      },
+      {
+        "name": "Large (multi-word name)",
+        "input_phrase": "Emily Jung Schwartzkopf",
+        "size_chars": 23,
+        "median_ms": 3.106,
+        "output": true
+      }
+    ],
+    "exit_code": 0,
+    "total_tests": 14,
+    "passed_tests": 14,
+    "named_cases_passed": true
+  },
+  "learner_stub_unsolved": true,
+  "self_tests": {
+    "zero_test_caught": true,
+    "nonzero_exit_caught": true,
+    "assertion_failure_caught": true
+  }
+}
