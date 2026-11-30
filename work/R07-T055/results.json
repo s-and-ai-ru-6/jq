@@ -1,0 +1,169 @@
+{
+  "task": "R07-T055",
+  "exercise": "exercises/practice/rna-transcription",
+  "config_resolved": {
+    "solution": "rna-transcription.jq",
+    "test": "test-rna-transcription.bats",
+    "example": ".meta/example.jq"
+  },
+  "tool_versions": {
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "python3": "Python 3.9.6",
+    "git_head": "9b918b80c54b40561fbd535446bad298848adfeb"
+  },
+  "learner_stub_check": {
+    "stub_path": "exercises/practice/rna-transcription/rna-transcription.jq",
+    "unsolved_confirmed": true,
+    "returncode": 1,
+    "planned_cases": 6,
+    "executed_cases": 6,
+    "passed_cases": 0
+  },
+  "reference_validation": {
+    "command": "bin/validate_one_exercise exercises/practice/rna-transcription",
+    "returncode": 0,
+    "planned_cases": 6,
+    "executed_cases": 6,
+    "cases": [
+      {
+        "index": 1,
+        "status": "ok",
+        "passed": true,
+        "name": "Empty RNA sequence"
+      },
+      {
+        "index": 2,
+        "status": "ok",
+        "passed": true,
+        "name": "RNA complement of cytosine is guanine"
+      },
+      {
+        "index": 3,
+        "status": "ok",
+        "passed": true,
+        "name": "RNA complement of guanine is cytosine"
+      },
+      {
+        "index": 4,
+        "status": "ok",
+        "passed": true,
+        "name": "RNA complement of thymine is adenine"
+      },
+      {
+        "index": 5,
+        "status": "ok",
+        "passed": true,
+        "name": "RNA complement of adenine is uracil"
+      },
+      {
+        "index": 6,
+        "status": "ok",
+        "passed": true,
+        "name": "RNA complement"
+      }
+    ],
+    "named_cases_verified": [
+      "Empty RNA sequence",
+      "RNA complement of cytosine is guanine",
+      "RNA complement of guanine is cytosine"
+    ]
+  },
+  "benchmark": {
+    "filter": "include \"./rna-transcription\"; .dna | toRna",
+    "repetitions_per_size": 7,
+    "baseline_size": 0,
+    "measured_sizes": [
+      1000,
+      10000,
+      50000
+    ],
+    "measurements": [
+      {
+        "input_size_nucleotides": 0,
+        "role": "startup_and_compile_baseline",
+        "repetitions": 7,
+        "input_preview": "",
+        "expected_preview": "",
+        "actual_matches_expected": true,
+        "samples_ms": [
+          2.906,
+          2.907,
+          2.806,
+          2.808,
+          2.645,
+          3.005,
+          2.862
+        ],
+        "median_ms": 2.862,
+        "min_ms": 2.645,
+        "max_ms": 3.005,
+        "net_above_baseline_ms": 0.0
+      },
+      {
+        "input_size_nucleotides": 1000,
+        "role": "measured_domain_size",
+        "repetitions": 7,
+        "input_preview": "ACGTACGTACGTACGT...",
+        "expected_preview": "UGCAUGCAUGCAUGCA...",
+        "actual_matches_expected": true,
+        "samples_ms": [
+          3.439,
+          3.491,
+          3.591,
+          3.657,
+          3.332,
+          3.535,
+          3.501
+        ],
+        "median_ms": 3.501,
+        "min_ms": 3.332,
+        "max_ms": 3.657,
+        "net_above_baseline_ms": 0.639
+      },
+      {
+        "input_size_nucleotides": 10000,
+        "role": "measured_domain_size",
+        "repetitions": 7,
+        "input_preview": "ACGTACGTACGTACGT...",
+        "expected_preview": "UGCAUGCAUGCAUGCA...",
+        "actual_matches_expected": true,
+        "samples_ms": [
+          10.412,
+          10.348,
+          10.561,
+          10.639,
+          10.677,
+          10.587,
+          10.49
+        ],
+        "median_ms": 10.561,
+        "min_ms": 10.348,
+        "max_ms": 10.677,
+        "net_above_baseline_ms": 7.699
+      },
+      {
+        "input_size_nucleotides": 50000,
+        "role": "measured_domain_size",
+        "repetitions": 7,
+        "input_preview": "ACGTACGTACGTACGT...",
+        "expected_preview": "UGCAUGCAUGCAUGCA...",
+        "actual_matches_expected": true,
+        "samples_ms": [
+          50.812,
+          50.828,
+          50.74,
+          51.265,
+          51.549,
+          51.025,
+          51.601
+        ],
+        "median_ms": 51.025,
+        "min_ms": 50.74,
+        "max_ms": 51.601,
+        "net_above_baseline_ms": 48.163
+      }
+    ]
+  }
+}
