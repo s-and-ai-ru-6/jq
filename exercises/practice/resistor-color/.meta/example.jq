@@ -1,17 +1,23 @@
-{
-    black:   0,
-    brown:   1,
-    red:     2,
-    orange:  3,
-    yellow:  4,
-    green:   5,
-    blue:    6,
-    violet:  7,
-    grey:    8,
-    white:   9
-} as $colors |
+# Invariant: Resistor band colors correspond directly to their 0-indexed position in the standard encoding sequence.
+[
+    "black",
+    "brown",
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "blue",
+    "violet",
+    "grey",
+    "white"
+] as $colors |
 
-if .property == "colorCode" then $colors[.input.color]
-elif .property == "colors" then $colors | keys | sort_by($colors[.])
-else empty
+.input.color as $target_color |
+
+if .property == "colorCode" then
+    ($colors | index($target_color))
+elif .property == "colors" then
+    $colors
+else
+    empty
 end
