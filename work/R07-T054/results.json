@@ -1,0 +1,55 @@
+{
+  "task": "R07-T054",
+  "exercise": "transpose",
+  "total_cases": 12,
+  "plan": 12,
+  "anchor_cases": [
+    {
+      "name": "empty string",
+      "input": "{\"lines\": []}",
+      "expected": "[]",
+      "actual": "[]",
+      "status": "PASS"
+    },
+    {
+      "name": "two characters in a row",
+      "input": "{\"lines\": [\"A1\"]}",
+      "expected": "[\"A\",\"1\"]",
+      "actual": "[\"A\",\"1\"]",
+      "status": "PASS"
+    },
+    {
+      "name": "two characters in a column",
+      "input": "{\"lines\": [\"A\", \"1\"]}",
+      "expected": "[\"A1\"]",
+      "actual": "[\"A1\"]",
+      "status": "PASS"
+    }
+  ],
+  "all_ok_cases": [
+    "empty string",
+    "two characters in a row",
+    "two characters in a column",
+    "simple",
+    "single line",
+    "first line longer than second line",
+    "second line longer than first line",
+    "mixed line length",
+    "square",
+    "rectangle",
+    "triangle",
+    "jagged triangle"
+  ],
+  "stub_unsolved": true,
+  "working_tree_unchanged": true,
+  "tap_guard_zero_test": "passed",
+  "tap_guard_failing": "passed",
+  "tool_versions": {
+    "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "git": "git version 2.56.1",
+    "ggrep": "ggrep (GNU grep) 3.12"
+  }
+}
