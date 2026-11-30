@@ -1,0 +1,31 @@
+{
+  "task": "R07-T024",
+  "exercise": "exercises/practice/resistor-color",
+  "tool_versions": {
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "ggrep": "ggrep (GNU grep) 3.12",
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0"
+  },
+  "refactor_details": {
+    "improvement": "Replaced dictionary keys + sort_by($colors[.]) lookup with direct array index mapping",
+    "invariant_comment": true,
+    "exit_code": 0,
+    "total_tests": 4,
+    "passed_tests": 4,
+    "named_cases_passed": true
+  },
+  "original_agreement": {
+    "total_tests": 4,
+    "passed_tests": 4,
+    "agrees_with_refactor": true
+  },
+  "learner_stub_unsolved": true,
+  "self_tests": {
+    "zero_test_caught": true,
+    "nonzero_exit_caught": true,
+    "assertion_failure_caught": true
+  }
+}
