@@ -1,0 +1,126 @@
+{
+  "task": "R07-T060",
+  "exercise": "exercises/practice/eliuds-eggs",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "jq": "jq-1.8.2",
+    "grep": "ggrep (GNU grep) 3.12",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "python3": "Python 3.14.7"
+  },
+  "decision_table": [
+    {
+      "test_name": "0 eggs",
+      "input_number": 0,
+      "input_json": "{\n          \"number\": 0\n        }",
+      "expected_output": "0"
+    },
+    {
+      "test_name": "1 egg",
+      "input_number": 16,
+      "input_json": "{\n          \"number\": 16\n        }",
+      "expected_output": "1"
+    },
+    {
+      "test_name": "4 eggs",
+      "input_number": 89,
+      "input_json": "{\n          \"number\": 89\n        }",
+      "expected_output": "4"
+    }
+  ],
+  "declared_paths": {
+    "solution": [
+      "pop-count.jq"
+    ],
+    "test": [
+      "test-pop-count.bats"
+    ],
+    "example": [
+      ".meta/example.jq"
+    ],
+    "invalidator": [
+      "bats-extra.bash",
+      "bats-jq.bash"
+    ]
+  },
+  "learner_stub_unsolved": true,
+  "exercise_hashes_sha256": {
+    ".docs/hints.md": "444d5cd2f3eee2b93cffc6c21a46f1e7951a7548990d3645dd710151c9023456",
+    ".docs/instructions.md": "3374814258d87afbaea6a4de498fdedd0caec83fcb0740e0a2a09b258e12eddf",
+    ".docs/introduction.md": "f2a497f8d66602db9b3abf2b560a6a99a704f0f92ebb0e76baaa3b93370d37cb",
+    ".meta/config.json": "553f8c266d0becc6f0304f6f6ae0c598c0c0e8d875e07afeade8813977624790",
+    ".meta/example.jq": "33c68a5615729feac082244a2846bf1920b28e9cbb799d0bcdcf9a4c153b90a0",
+    ".meta/template.j2": "b2cf5ef0db2c6ef48c1a7c43dded8596546412a4f148eaef7a5610d1c898f9c6",
+    ".meta/tests.toml": "72a807894fc0fff7f8ccdac1fe57b4252af8a9ec0c1b14646faabfed7269489a",
+    "bats-extra.bash": "9096142dd293f22caaea2a358afcb91edd9f19dd45924fe6d058dc434a80d091",
+    "bats-jq.bash": "debeaf963916751145a320d7d6d01557b1b092341a98299737f33400dd2a7f5d",
+    "pop-count.jq": "f8200a1bca5047e466c2d01aafa48aae819243453000300dfaad5d7d9d2f0b82",
+    "test-pop-count.bats": "0ccd15119b0ccd22a856a56ca27b8fc86eed841dbbf4efcc32249a32da689575"
+  },
+  "cases": [
+    {
+      "case": "a_real_reference",
+      "expected": "exit 0, all cases pass",
+      "actual_exit": 0,
+      "counts": {
+        "plan": 4,
+        "executed": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "named_cases_verified": [
+        "0 eggs",
+        "1 egg",
+        "4 eggs"
+      ],
+      "hashes_identical": true,
+      "passed": true
+    },
+    {
+      "case": "b_zero_test",
+      "expected": "non-zero exit due to zero or no tests",
+      "actual_exit": 1,
+      "counts": {
+        "plan": 0,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "zero_test_condition": true,
+      "hashes_identical": true,
+      "passed": true
+    },
+    {
+      "case": "c_failing_reference",
+      "expected": "non-zero exit from test assertion failures",
+      "actual_exit": 1,
+      "counts": {
+        "plan": 4,
+        "executed": 4,
+        "passed": 0,
+        "failed": 4,
+        "skipped": 0
+      },
+      "hashes_identical": true,
+      "passed": true
+    },
+    {
+      "case": "d_child_nonzero",
+      "expected": "exit code 2 propagated from child",
+      "actual_exit": 2,
+      "stderr": "simulated child failure",
+      "hashes_identical": true,
+      "passed": true
+    },
+    {
+      "case": "e_wrong_table_row",
+      "expected": "AssertionError for decision table mismatch",
+      "caught": true,
+      "hashes_identical": true,
+      "passed": true
+    }
+  ]
+}
