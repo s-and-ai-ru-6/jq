@@ -1,0 +1,163 @@
+{
+  "task": "R07-T057",
+  "exercise": "exercises/practice/space-age",
+  "overall_passed": true,
+  "executed_case_count": 9,
+  "tool_versions": {
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "grep": "ggrep (GNU grep) 3.12",
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "checks": {
+    "test_count_derivation": {
+      "input": {
+        "bats": "test-space-age.bats",
+        "toml": ".meta/tests.toml"
+      },
+      "expected": {
+        "bats_eq_toml": true,
+        "positive": true
+      },
+      "actual": {
+        "bats_test_count": 9,
+        "enabled_toml_count": 9
+      },
+      "passed": true
+    },
+    "reference_validation": {
+      "input": "bin/validate_one_exercise exercises/practice/space-age",
+      "expected": {
+        "returncode": 0,
+        "executed_count": 9,
+        "required_passes": [
+          "age on Earth",
+          "age on Mercury",
+          "age on Venus"
+        ],
+        "failed": [],
+        "skipped": []
+      },
+      "actual": {
+        "returncode": 0,
+        "executed_count": 9,
+        "has_plan": true,
+        "passed": [
+          "age on Earth",
+          "age on Mercury",
+          "age on Venus",
+          "age on Mars",
+          "age on Jupiter",
+          "age on Saturn",
+          "age on Uranus",
+          "age on Neptune",
+          "invalid planet causes error"
+        ],
+        "failed": [],
+        "skipped": [],
+        "errors": []
+      },
+      "passed": true
+    },
+    "learner_stub_unsolved": {
+      "input": "space-age.jq",
+      "expected": {
+        "merge_base_found": true,
+        "has_placeholder": true,
+        "identical_to_merge_base": true,
+        "exits_nonzero": true
+      },
+      "actual": {
+        "merge_base_found": true,
+        "has_placeholder": true,
+        "identical_to_merge_base": true,
+        "returncode": 5,
+        "exits_nonzero": true
+      },
+      "passed": true
+    },
+    "reference_construct": {
+      "input": ".meta/example.jq",
+      "expected": {
+        "has_planet_guard": true,
+        "has_object_literal": true
+      },
+      "actual": {
+        "has_planet_guard": true,
+        "has_object_literal": true
+      },
+      "passed": true
+    },
+    "micro_examples": {
+      "input": {
+        "example_a": "{\"apple\": 3, \"banana\": 5} | [has(\"banana\"), .[\"banana\"]]",
+        "example_b": "{\"apple\": 3, \"banana\": 5} | [has(\"mango\"), .[\"mango\"]]"
+      },
+      "expected": {
+        "example_a": "[true,5]",
+        "example_b": "[false,null]",
+        "present_in_hints": true
+      },
+      "actual": {
+        "example_a": {
+          "command": "jq -nc '{\"apple\": 3, \"banana\": 5} | [has(\"banana\"), .[\"banana\"]]'",
+          "expected": "[true,5]",
+          "actual": "[true,5]",
+          "returncode": 0,
+          "passed": true
+        },
+        "example_b": {
+          "command": "jq -nc '{\"apple\": 3, \"banana\": 5} | [has(\"mango\"), .[\"mango\"]]'",
+          "expected": "[false,null]",
+          "actual": "[false,null]",
+          "returncode": 0,
+          "passed": true
+        },
+        "present_in_hints": true
+      },
+      "passed": true
+    },
+    "negative_self_tests": {
+      "input": [
+        "zero_test_run",
+        "nonzero_child_exit",
+        "wrong_expected_output"
+      ],
+      "expected": {
+        "zero_test_run_rejected": true,
+        "nonzero_child_exit_rejected": true,
+        "wrong_expected_output_rejected": true
+      },
+      "actual": {
+        "zero_test_run_rejected": true,
+        "nonzero_child_exit_rejected": true,
+        "wrong_expected_output_rejected": true,
+        "wrong_expected_actual": "[true,5]"
+      },
+      "passed": true
+    },
+    "file_integrity": {
+      "input": [
+        "stub",
+        "reference",
+        "tests",
+        "hint"
+      ],
+      "expected": {
+        "stub": "121212d048ca2a3665ed19140d9d0894d4cba44e13fa40ea53b72c57dba53dc7",
+        "reference": "086afee0c14040527c1ecfaffec4a72cef3db341d9a163e1270bbfcd5b2c4949",
+        "tests": "90fad5c78fb094893fba2821a2eb0e1e4511699601324c43e2675708221e4d2b",
+        "hint": "4ef5f6e01af7c7e074fedce72d400399a457420090e83f43da73d59dd4fde97a"
+      },
+      "actual": {
+        "stub": "121212d048ca2a3665ed19140d9d0894d4cba44e13fa40ea53b72c57dba53dc7",
+        "reference": "086afee0c14040527c1ecfaffec4a72cef3db341d9a163e1270bbfcd5b2c4949",
+        "tests": "90fad5c78fb094893fba2821a2eb0e1e4511699601324c43e2675708221e4d2b",
+        "hint": "4ef5f6e01af7c7e074fedce72d400399a457420090e83f43da73d59dd4fde97a"
+      },
+      "passed": true
+    }
+  }
+}
