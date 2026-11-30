@@ -1,0 +1,34 @@
+{
+  "task": "R07-T027",
+  "exercise": "exercises/practice/leap",
+  "tool_versions": {
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "ggrep": "ggrep (GNU grep) 3.12",
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0"
+  },
+  "language_construct": {
+    "construct": "Alternative operator // and null vs false semantics",
+    "micro_examples": {
+      "{\"year\": 2024} | (.year // 0)": 2024,
+      "{} | (.year // 0)": 0,
+      "false // 42": 42,
+      "0 // 42": 0
+    },
+    "reference_construct_present": true
+  },
+  "reference_validation": {
+    "exit_code": 0,
+    "total_tests": 9,
+    "passed_tests": 9,
+    "named_cases_passed": true
+  },
+  "learner_stub_unsolved": true,
+  "self_tests": {
+    "zero_test_caught": true,
+    "nonzero_exit_caught": true,
+    "assertion_failure_caught": true
+  }
+}
