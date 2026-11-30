@@ -1,0 +1,6 @@
+jq: jq-1.8.2
+bats: Bats 1.14.0
+bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+ggrep: ggrep (GNU grep) 3.12
+python3: Python 3.14.7
+git: git version 2.55.0
