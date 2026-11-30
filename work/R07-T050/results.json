@@ -1,0 +1,556 @@
+{
+  "task": "R07-T050",
+  "exercise": "yacht",
+  "resolved_config_paths": {
+    "solution": [
+      "yacht.jq"
+    ],
+    "test": [
+      "test-yacht.bats"
+    ],
+    "example": [
+      ".meta/example.jq"
+    ],
+    "invalidator": [
+      "bats-extra.bash",
+      "bats-jq.bash"
+    ]
+  },
+  "anchor_cases": [
+    "Yacht",
+    "Not Yacht",
+    "Ones"
+  ],
+  "executed_cases": 29,
+  "learner_stub_unsolved": true,
+  "working_tree_unchanged": true,
+  "guards": {
+    "zero_test_run_rejected": "Zero-test run detected (1..0)",
+    "failing_test_rejected": "One or more Bats cases failed: [('not ok', '1', 'Yacht')]"
+  },
+  "validation": {
+    "command": "bin/validate_one_exercise exercises/practice/yacht",
+    "returncode": 0,
+    "stdout": "Processing yacht\n1..29\nok 1 Yacht\nok 2 Not Yacht\nok 3 Ones\nok 4 Ones, out of order\nok 5 No ones\nok 6 Twos\nok 7 Fours\nok 8 Yacht counted as threes\nok 9 Yacht of 3s counted as fives\nok 10 Fives\nok 11 Sixes\nok 12 Full house two small, three big\nok 13 Full house three small, two big\nok 14 Two pair is not a full house\nok 15 Four of a kind is not a full house\nok 16 Yacht is not a full house\nok 17 Four of a Kind\nok 18 Yacht can be scored as Four of a Kind\nok 19 Full house is not Four of a Kind\nok 20 Little Straight\nok 21 Little Straight as Big Straight\nok 22 Four in order but not a little straight\nok 23 No pairs but not a little straight\nok 24 Minimum is 1, maximum is 5, but not a little straight\nok 25 Big Straight\nok 26 Big Straight as little straight\nok 27 No pairs but not a big straight\nok 28 Choice\nok 29 Yacht as choice\n"
+  },
+  "case_results": [
+    {
+      "description": "Yacht",
+      "anchor": true,
+      "input": {
+        "dice": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "category": "yacht"
+      },
+      "expected": 50,
+      "actual": 50,
+      "passed": true
+    },
+    {
+      "description": "Not Yacht",
+      "anchor": true,
+      "input": {
+        "dice": [
+          1,
+          3,
+          3,
+          2,
+          5
+        ],
+        "category": "yacht"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Ones",
+      "anchor": true,
+      "input": {
+        "dice": [
+          1,
+          1,
+          1,
+          3,
+          5
+        ],
+        "category": "ones"
+      },
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "description": "Ones, out of order",
+      "anchor": false,
+      "input": {
+        "dice": [
+          3,
+          1,
+          1,
+          5,
+          1
+        ],
+        "category": "ones"
+      },
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "description": "No ones",
+      "anchor": false,
+      "input": {
+        "dice": [
+          4,
+          3,
+          6,
+          5,
+          5
+        ],
+        "category": "ones"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Twos",
+      "anchor": false,
+      "input": {
+        "dice": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category": "twos"
+      },
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "description": "Fours",
+      "anchor": false,
+      "input": {
+        "dice": [
+          1,
+          4,
+          1,
+          4,
+          1
+        ],
+        "category": "fours"
+      },
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "description": "Yacht counted as threes",
+      "anchor": false,
+      "input": {
+        "dice": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "category": "threes"
+      },
+      "expected": 15,
+      "actual": 15,
+      "passed": true
+    },
+    {
+      "description": "Yacht of 3s counted as fives",
+      "anchor": false,
+      "input": {
+        "dice": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "category": "fives"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Fives",
+      "anchor": false,
+      "input": {
+        "dice": [
+          1,
+          5,
+          3,
+          5,
+          3
+        ],
+        "category": "fives"
+      },
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "description": "Sixes",
+      "anchor": false,
+      "input": {
+        "dice": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category": "sixes"
+      },
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "description": "Full house two small, three big",
+      "anchor": false,
+      "input": {
+        "dice": [
+          2,
+          2,
+          4,
+          4,
+          4
+        ],
+        "category": "full house"
+      },
+      "expected": 16,
+      "actual": 16,
+      "passed": true
+    },
+    {
+      "description": "Full house three small, two big",
+      "anchor": false,
+      "input": {
+        "dice": [
+          5,
+          3,
+          3,
+          5,
+          3
+        ],
+        "category": "full house"
+      },
+      "expected": 19,
+      "actual": 19,
+      "passed": true
+    },
+    {
+      "description": "Two pair is not a full house",
+      "anchor": false,
+      "input": {
+        "dice": [
+          2,
+          2,
+          4,
+          4,
+          5
+        ],
+        "category": "full house"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Four of a kind is not a full house",
+      "anchor": false,
+      "input": {
+        "dice": [
+          1,
+          4,
+          4,
+          4,
+          4
+        ],
+        "category": "full house"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Yacht is not a full house",
+      "anchor": false,
+      "input": {
+        "dice": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "category": "full house"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Four of a Kind",
+      "anchor": false,
+      "input": {
+        "dice": [
+          6,
+          6,
+          4,
+          6,
+          6
+        ],
+        "category": "four of a kind"
+      },
+      "expected": 24,
+      "actual": 24,
+      "passed": true
+    },
+    {
+      "description": "Yacht can be scored as Four of a Kind",
+      "anchor": false,
+      "input": {
+        "dice": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "category": "four of a kind"
+      },
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "description": "Full house is not Four of a Kind",
+      "anchor": false,
+      "input": {
+        "dice": [
+          3,
+          3,
+          3,
+          5,
+          5
+        ],
+        "category": "four of a kind"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Little Straight",
+      "anchor": false,
+      "input": {
+        "dice": [
+          3,
+          5,
+          4,
+          1,
+          2
+        ],
+        "category": "little straight"
+      },
+      "expected": 30,
+      "actual": 30,
+      "passed": true
+    },
+    {
+      "description": "Little Straight as Big Straight",
+      "anchor": false,
+      "input": {
+        "dice": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "category": "big straight"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Four in order but not a little straight",
+      "anchor": false,
+      "input": {
+        "dice": [
+          1,
+          1,
+          2,
+          3,
+          4
+        ],
+        "category": "little straight"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "No pairs but not a little straight",
+      "anchor": false,
+      "input": {
+        "dice": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "category": "little straight"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Minimum is 1, maximum is 5, but not a little straight",
+      "anchor": false,
+      "input": {
+        "dice": [
+          1,
+          1,
+          3,
+          4,
+          5
+        ],
+        "category": "little straight"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Big Straight",
+      "anchor": false,
+      "input": {
+        "dice": [
+          4,
+          6,
+          2,
+          5,
+          3
+        ],
+        "category": "big straight"
+      },
+      "expected": 30,
+      "actual": 30,
+      "passed": true
+    },
+    {
+      "description": "Big Straight as little straight",
+      "anchor": false,
+      "input": {
+        "dice": [
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "category": "little straight"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "No pairs but not a big straight",
+      "anchor": false,
+      "input": {
+        "dice": [
+          6,
+          5,
+          4,
+          3,
+          1
+        ],
+        "category": "big straight"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "description": "Choice",
+      "anchor": false,
+      "input": {
+        "dice": [
+          3,
+          3,
+          5,
+          6,
+          6
+        ],
+        "category": "choice"
+      },
+      "expected": 23,
+      "actual": 23,
+      "passed": true
+    },
+    {
+      "description": "Yacht as choice",
+      "anchor": false,
+      "input": {
+        "dice": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "category": "choice"
+      },
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    }
+  ],
+  "tool_versions": {
+    "python3": "Python 3.9.6",
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "git": "git version 2.56.1",
+    "gnu_grep": "ggrep (GNU grep) 3.12",
+    "configlet": "4.0.3"
+  },
+  "sha256_before": {
+    "exercises/practice/yacht/yacht.jq": "f8200a1bca5047e466c2d01aafa48aae819243453000300dfaad5d7d9d2f0b82",
+    "exercises/practice/yacht/test-yacht.bats": "334c4a0bb6b46bc2ca098b5c00b74bdf2d3bb78e495a31aae3cdd65f5e78b518",
+    "exercises/practice/yacht/.meta/example.jq": "755490ce42fc40aeafa47cbd6e7e3624867fb381f8a3f0badbd22c4532dd2768",
+    "exercises/practice/yacht/.meta/tests.toml": "4aa5d3069ae31aac11de1f1bf2f3942e8d3e703ee5654fb46f756b6a4b2b517e",
+    "exercises/practice/yacht/.docs/instructions.md": "d70d3ee85423118f3ebb1287c501890ec4735a77c8082eab415788142b2bc3b6",
+    "exercises/practice/yacht/.docs/hints.md": "5bbab876b2fbd785d49be65bb7dc1b567bfa3312ba9737d97229f789e218b0e6"
+  },
+  "sha256_after": {
+    "exercises/practice/yacht/yacht.jq": "f8200a1bca5047e466c2d01aafa48aae819243453000300dfaad5d7d9d2f0b82",
+    "exercises/practice/yacht/test-yacht.bats": "334c4a0bb6b46bc2ca098b5c00b74bdf2d3bb78e495a31aae3cdd65f5e78b518",
+    "exercises/practice/yacht/.meta/example.jq": "755490ce42fc40aeafa47cbd6e7e3624867fb381f8a3f0badbd22c4532dd2768",
+    "exercises/practice/yacht/.meta/tests.toml": "4aa5d3069ae31aac11de1f1bf2f3942e8d3e703ee5654fb46f756b6a4b2b517e",
+    "exercises/practice/yacht/.docs/instructions.md": "d70d3ee85423118f3ebb1287c501890ec4735a77c8082eab415788142b2bc3b6",
+    "exercises/practice/yacht/.docs/hints.md": "5bbab876b2fbd785d49be65bb7dc1b567bfa3312ba9737d97229f789e218b0e6"
+  }
+}
