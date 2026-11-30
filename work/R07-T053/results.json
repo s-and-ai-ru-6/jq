@@ -1,0 +1,122 @@
+{
+  "task": "R07-T053",
+  "exercise": "protein-translation",
+  "resolved_config_paths": {
+    "solution": [
+      "protein-translation.jq"
+    ],
+    "test": [
+      "test-protein-translation.bats"
+    ],
+    "example": [
+      ".meta/example.jq"
+    ],
+    "invalidator": [
+      "bats-extra.bash",
+      "bats-jq.bash"
+    ]
+  },
+  "anchor_cases": [
+    "Empty RNA sequence results in no proteins",
+    "Methionine RNA sequence",
+    "Phenylalanine RNA sequence 1"
+  ],
+  "rejecting_case": {
+    "description": "Translation stops if STOP codon at beginning of sequence",
+    "uuid": "e30e8505-97ec-4e5f-a73e-5726a1faa1f4"
+  },
+  "executed_cases": 31,
+  "learner_stub_unsolved": true,
+  "working_tree_unchanged": true,
+  "guards": {
+    "zero_test_run_rejected": "Zero-test run detected (1..0)",
+    "failing_test_rejected": "One or more Bats cases failed: [('not ok', '1', 'Methionine RNA sequence')]"
+  },
+  "validation": {
+    "command": "bin/validate_one_exercise exercises/practice/protein-translation",
+    "returncode": 0,
+    "stdout": "Processing protein-translation\n1..31\nok 1 Empty RNA sequence results in no proteins\nok 2 Methionine RNA sequence\nok 3 Phenylalanine RNA sequence 1\nok 4 Phenylalanine RNA sequence 2\nok 5 Leucine RNA sequence 1\nok 6 Leucine RNA sequence 2\nok 7 Serine RNA sequence 1\nok 8 Serine RNA sequence 2\nok 9 Serine RNA sequence 3\nok 10 Serine RNA sequence 4\nok 11 Tyrosine RNA sequence 1\nok 12 Tyrosine RNA sequence 2\nok 13 Cysteine RNA sequence 1\nok 14 Cysteine RNA sequence 2\nok 15 Tryptophan RNA sequence\nok 16 STOP codon RNA sequence 1\nok 17 STOP codon RNA sequence 2\nok 18 STOP codon RNA sequence 3\nok 19 Sequence of two protein codons translates into proteins\nok 20 Sequence of two different protein codons translates into proteins\nok 21 Translate RNA strand into correct protein list\nok 22 Translation stops if STOP codon at beginning of sequence\nok 23 Translation stops if STOP codon at end of two-codon sequence\nok 24 Translation stops if STOP codon at end of three-codon sequence\nok 25 Translation stops if STOP codon in middle of three-codon sequence\nok 26 Translation stops if STOP codon in middle of six-codon sequence\nok 27 Sequence of two non-STOP codons does not translate to a STOP codon\nok 28 Non-existing codon can't translate\nok 29 Unknown amino acids, not part of a codon, can't translate\nok 30 Incomplete RNA sequence can't translate\nok 31 Incomplete RNA sequence can translate if valid until a STOP codon\n"
+  },
+  "mutant": {
+    "change": "if . == \"STOP\" then break $translate -> if . == \"STOP\" then empty",
+    "validator_returncode": 1,
+    "stdout": "Processing protein-translation\n1..31\nok 1 Empty RNA sequence results in no proteins\nok 2 Methionine RNA sequence\nok 3 Phenylalanine RNA sequence 1\nok 4 Phenylalanine RNA sequence 2\nok 5 Leucine RNA sequence 1\nok 6 Leucine RNA sequence 2\nok 7 Serine RNA sequence 1\nok 8 Serine RNA sequence 2\nok 9 Serine RNA sequence 3\nok 10 Serine RNA sequence 4\nok 11 Tyrosine RNA sequence 1\nok 12 Tyrosine RNA sequence 2\nok 13 Cysteine RNA sequence 1\nok 14 Cysteine RNA sequence 2\nok 15 Tryptophan RNA sequence\nok 16 STOP codon RNA sequence 1\nok 17 STOP codon RNA sequence 2\nok 18 STOP codon RNA sequence 3\nok 19 Sequence of two protein codons translates into proteins\nok 20 Sequence of two different protein codons translates into proteins\nok 21 Translate RNA strand into correct protein list\nnot ok 22 Translation stops if STOP codon at beginning of sequence\n# (from function `assert_equal' in file bats-extra.bash, line 178,\n#  in test file test-protein-translation.bats, line 311)\n#   `assert_equal \"$output\" \"$expected\"' failed\n#\n# -- values do not equal --\n# expected : []\n# actual   : [\"Tryptophan\"]\n# --\n#\nok 23 Translation stops if STOP codon at end of two-codon sequence\nok 24 Translation stops if STOP codon at end of three-codon sequence\nnot ok 25 Translation stops if STOP codon in middle of three-codon sequence\n# (from function `assert_equal' in file bats-extra.bash, line 178,\n#  in test file test-protein-translation.bats, line 353)\n#   `assert_equal \"$output\" \"$expected\"' failed\n#\n# -- values do not equal --\n# expected : [\"Tryptophan\"]\n# actual   : [\"Tryptophan\",\"Tryptophan\"]\n# --\n#\nnot ok 26 Translation stops if STOP codon in middle of six-codon sequence\n# (from function `assert_equal' in file bats-extra.bash, line 178,\n#  in test file test-protein-translation.bats, line 367)\n#   `assert_equal \"$output\" \"$expected\"' failed\n#\n# -- values do not equal --\n# expected : [\"Tryptophan\",\"Cysteine\",\"Tyrosine\"]\n# actual   : [\"Tryptophan\",\"Cysteine\",\"Tyrosine\",\"Tryptophan\",\"Phenylalanine\"]\n# --\n#\nok 27 Sequence of two non-STOP codons does not translate to a STOP codon\nok 28 Non-existing codon can't translate\nok 29 Unknown amino acids, not part of a codon, can't translate\nok 30 Incomplete RNA sequence can't translate\nnot ok 31 Incomplete RNA sequence can translate if valid until a STOP codon\n# (from function `assert_success' in file bats-extra.bash, line 409,\n#  in test file test-protein-translation.bats, line 435)\n#   `assert_success' failed\n#\n# -- command failed --\n# status : 5\n# output : Invalid codon\n# --\n#\n"
+  },
+  "comparisons": [
+    {
+      "description": "Empty RNA sequence results in no proteins",
+      "input": {
+        "strand": ""
+      },
+      "expected": [],
+      "original": [],
+      "mutant": []
+    },
+    {
+      "description": "Methionine RNA sequence",
+      "input": {
+        "strand": "AUG"
+      },
+      "expected": [
+        "Methionine"
+      ],
+      "original": [
+        "Methionine"
+      ],
+      "mutant": [
+        "Methionine"
+      ]
+    },
+    {
+      "description": "Phenylalanine RNA sequence 1",
+      "input": {
+        "strand": "UUU"
+      },
+      "expected": [
+        "Phenylalanine"
+      ],
+      "original": [
+        "Phenylalanine"
+      ],
+      "mutant": [
+        "Phenylalanine"
+      ]
+    },
+    {
+      "description": "Translation stops if STOP codon at beginning of sequence",
+      "input": {
+        "strand": "UAGUGG"
+      },
+      "expected": [],
+      "original": [],
+      "mutant": [
+        "Tryptophan"
+      ]
+    }
+  ],
+  "tool_versions": {
+    "python3": "Python 3.9.6",
+    "jq": "jq-1.8.2",
+    "bats": "Bats 1.14.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "git": "git version 2.56.1",
+    "gnu_grep": "ggrep (GNU grep) 3.12",
+    "configlet": "4.0.3"
+  },
+  "sha256_before": {
+    "exercises/practice/protein-translation/protein-translation.jq": "f8200a1bca5047e466c2d01aafa48aae819243453000300dfaad5d7d9d2f0b82",
+    "exercises/practice/protein-translation/test-protein-translation.bats": "c1e45bcfb317e85764f8e212ed821dee62b03ac5aac75e3755845504718f9c91",
+    "exercises/practice/protein-translation/.meta/example.jq": "f4c79d204003dd28b6e7fe03a9c3983a9bc419189c05fecc470dd4e46654e0d1",
+    "exercises/practice/protein-translation/.meta/tests.toml": "338b31c6e0596fbe0e54708e8ac668cae3ba8c63d34ca8e223c8429cd3dd53c3",
+    "exercises/practice/protein-translation/.docs/instructions.md": "c9c2b8287405ffd23d6013c00a37b9592bf42b35310dae42a20d61bcf34e9679",
+    "exercises/practice/protein-translation/.docs/hints.md": "77561cb690c00b765a847007e0d104b6581d114714f83e8cf2c5cc83a695f590"
+  },
+  "sha256_after": {
+    "exercises/practice/protein-translation/protein-translation.jq": "f8200a1bca5047e466c2d01aafa48aae819243453000300dfaad5d7d9d2f0b82",
+    "exercises/practice/protein-translation/test-protein-translation.bats": "c1e45bcfb317e85764f8e212ed821dee62b03ac5aac75e3755845504718f9c91",
+    "exercises/practice/protein-translation/.meta/example.jq": "f4c79d204003dd28b6e7fe03a9c3983a9bc419189c05fecc470dd4e46654e0d1",
+    "exercises/practice/protein-translation/.meta/tests.toml": "338b31c6e0596fbe0e54708e8ac668cae3ba8c63d34ca8e223c8429cd3dd53c3",
+    "exercises/practice/protein-translation/.docs/instructions.md": "c9c2b8287405ffd23d6013c00a37b9592bf42b35310dae42a20d61bcf34e9679",
+    "exercises/practice/protein-translation/.docs/hints.md": "77561cb690c00b765a847007e0d104b6581d114714f83e8cf2c5cc83a695f590"
+  }
+}
